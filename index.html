@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App - Real-time Messaging</title>
+    <meta name="description" content="A modern, responsive real-time chat application">
+    <script defer src="http://localhost:8000/socket.io/socket.io.js"></script>
+    <script defer src="./js/client.js"></script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Connection Status Indicator -->
+    <div class="connection-status" id="connectionStatus">
+      Connecting...
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+      <img class="logo" src="./images/image_black_grey_removed.png" alt="Chat App Logo" />
+    </nav>
+
+    <!-- Main Chat Container -->
+    <main class="container" id="messageContainer" role="log" aria-live="polite" aria-label="Chat messages">
+      <!-- Messages will be dynamically added here -->
+    </main>
+
+    <!-- Message Input Form -->
+    <form id="send-container" role="form" aria-label="Send message">
+      <input 
+        type="text" 
+        id="messageInp" 
+        placeholder="Type your message here..."
+        aria-label="Message input"
+        autocomplete="off"
+        maxlength="500"
+      />
+      <button class="btn" type="submit" aria-label="Send message">
+        <span>Send</span>
+      </button>
+    </form>
+    
+    <!-- Clear Chat Button -->
+    <div class="clear-chat">
+      <button class="btn" id="clearChatBtn" aria-label="Clear all messages">
+        Clear Chat
+      </button>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loadingIndicator" style="display: none;">
+      <div class="typing-indicator">
+        <span>Loading...</span>
+        <div class="typing-dots">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
